@@ -1,0 +1,159 @@
+sources:
+  - id: example-theatre
+    name: Example Theatre
+    enabled: false
+    adapter: static_html
+    start_urls:
+      - https://example.com/auditions
+    allowed_domains:
+      - example.com
+    selectors:
+      listing: ".audition"
+      title: ".audition-title"
+      url: "a"
+      deadline: ".deadline"
+      role: ".role"
+      role_name: ".role-name"
+      role_description: ".role-description"
+      compensation: ".compensation"
+      location: ".location"
+      project_type: ".project-type"
+    requests_per_second: 0.5
+    max_pages: 5
+    fixture_path: tests/fixtures/example_theatre_list.html
+
+  - id: actors-access-public-la
+    name: Actors Access Public LA
+    enabled: false
+    adapter: custom
+    custom_class: audition_watcher.sources.gated:ActorsAccessPublicSource
+    start_urls:
+      - https://actorsaccess.com/projects/?region=los+angeles&view=breakdowns
+    allowed_domains:
+      - actorsaccess.com
+    requests_per_second: 0.25
+    max_pages: 3
+
+  - id: casting-networks-la
+    name: Casting Networks LA
+    enabled: false
+    adapter: custom
+    custom_class: audition_watcher.sources.gated:CastingNetworksSource
+    start_urls:
+      - https://www.castingnetworks.com/
+    allowed_domains:
+      - castingnetworks.com
+      - www.castingnetworks.com
+    requests_per_second: 0.25
+    max_pages: 3
+
+  - id: backstage-la
+    name: Backstage LA
+    enabled: false
+    adapter: custom
+    custom_class: audition_watcher.sources.gated:BackstageSource
+    start_urls:
+      - https://www.backstage.com/casting/
+    allowed_domains:
+      - backstage.com
+      - www.backstage.com
+    requests_per_second: 0.25
+    max_pages: 3
+
+  - id: playbill-performer-jobs
+    name: Playbill Performer Jobs
+    enabled: true
+    adapter: custom
+    custom_class: audition_watcher.sources.playbill:PlaybillSource
+    start_urls:
+      - https://playbill.com/jobs
+    allowed_domains:
+      - playbill.com
+      - www.playbill.com
+    requests_per_second: 0.33
+    max_pages: 5
+    fixture_path: tests/fixtures/playbill_list.html
+
+  - id: east-west-players
+    name: East West Players
+    enabled: true
+    adapter: custom
+    custom_class: audition_watcher.sources.theatre_sites:EastWestPlayersSource
+    start_urls:
+      - https://www.eastwestplayers.org/ewp-casting
+    allowed_domains:
+      - eastwestplayers.org
+      - www.eastwestplayers.org
+    requests_per_second: 0.33
+    max_pages: 2
+    fixture_path: tests/fixtures/east_west_players.html
+
+  - id: center-theatre-group
+    name: Center Theatre Group
+    enabled: true
+    adapter: custom
+    custom_class: audition_watcher.sources.theatre_sites:CenterTheatreGroupSource
+    start_urls:
+      - https://www.centertheatregroup.org/artistic-programs/casting/
+    allowed_domains:
+      - centertheatregroup.org
+      - www.centertheatregroup.org
+    requests_per_second: 0.33
+    max_pages: 2
+    fixture_path: tests/fixtures/center_theatre_group.html
+
+  - id: playground-la
+    name: PlayGround-LA
+    enabled: true
+    adapter: custom
+    custom_class: audition_watcher.sources.theatre_sites:PlaygroundLASource
+    start_urls:
+      - https://playground-la.org/audition
+    allowed_domains:
+      - playground-la.org
+      - www.playground-la.org
+    requests_per_second: 0.33
+    max_pages: 1
+    fixture_path: tests/fixtures/playground_la.html
+
+  - id: mandy-la
+    name: Mandy LA Talent Jobs
+    enabled: false
+    adapter: custom
+    custom_class: audition_watcher.sources.mandy:MandySource
+    start_urls:
+      - https://www.mandy.com/us/jobs/talent/?location=Los%20Angeles
+    allowed_domains:
+      - mandy.com
+      - www.mandy.com
+    requests_per_second: 0.33
+    max_pages: 3
+    fixture_path: tests/fixtures/mandy_list.html
+
+  - id: stageagent-la
+    name: StageAgent LA
+    enabled: false
+    adapter: custom
+    custom_class: audition_watcher.sources.stageagent:StageAgentSource
+    start_urls:
+      - https://www.stageagent.com/opportunities
+    allowed_domains:
+      - stageagent.com
+      - www.stageagent.com
+    requests_per_second: 0.33
+    max_pages: 3
+    fixture_path: tests/fixtures/stageagent_list.html
+
+  - id: broadwayworld-la
+    name: BroadwayWorld LA Auditions
+    enabled: true
+    adapter: custom
+    custom_class: audition_watcher.sources.broadwayworld:BroadwayWorldSource
+    start_urls:
+      - https://www.broadwayworld.com/auditions/Los-Angeles-CA
+    allowed_domains:
+      - broadwayworld.com
+      - www.broadwayworld.com
+    requests_per_second: 0.33
+    max_pages: 5
+    fixture_path: tests/fixtures/broadwayworld_list.html

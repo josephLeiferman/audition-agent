@@ -1,0 +1,81 @@
+performer:
+  age: 30
+  playing_age:
+    minimum: 25
+    maximum: 40
+  gender_terms:
+    - woman
+    - female
+    - female-presenting
+  ethnicity:
+    include_specific_terms:
+      - Asian
+      - Asian American
+      - AAPI
+      - East Asian
+      - Southeast Asian
+      - South Asian
+      - Pacific Islander
+    include_open_ethnicity: true
+    include_unspecified_ethnicity: true
+  location:
+    home: Los Angeles, CA
+    allowed_terms:
+      - Los Angeles
+      - Hollywood
+      - West Hollywood
+      - Burbank
+      - Glendale
+      - Pasadena
+      - Culver City
+      - Santa Monica
+      - Studio City
+      - North Hollywood
+      - Sherman Oaks
+      - Van Nuys
+      - Long Beach
+      - Thousand Oaks
+      - Orange County
+      - Southern California
+    # Theatre focus: LA-area only. Self-tape is fine if the call is still for LA.
+    include_remote: false
+    include_self_tape: true
+    allow_travel_when_paid: false
+  project_types:
+    include:
+      - stage
+      - theatre
+      - musical
+      - staged_reading
+      - workshop
+  roles:
+    include_role_types:
+      - lead
+      - principal
+      - supporting
+      - featured
+      - ensemble
+      - understudy
+      - swing
+    exclude_background_only: true
+  compensation:
+    allow_paid: true
+    allow_unpaid: true
+    unpaid_priority: low
+matching:
+  minimum_score: 0.60
+  high_priority_score: 0.80
+  weights:
+    playing_age: 0.15
+    gender: 0.15
+    ethnicity: 0.15
+    location: 0.20
+    project_type: 0.15
+    role_type: 0.10
+    deadline_active: 0.05
+    compensation: 0.05
+    specificity_bonus: 0.05
+notifications:
+  notify_when_no_matches: false
+  providers:
+    - email
